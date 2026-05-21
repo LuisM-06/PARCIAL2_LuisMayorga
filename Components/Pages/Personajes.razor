@@ -1,0 +1,392 @@
+﻿@page "/personajes"
+
+@using PARCIAL2_LuisMayorga.Models
+@using PARCIAL2_LuisMayorga.Services
+@inject JsonService jsonService
+
+<h3>Registro de personajes RPG</h3>
+
+<div>
+    <label>Tipo de personaje:</label>
+    <select @bind="tipoPersonaje">
+        <option value="">Seleccione un tipo</option>
+        <option value="Guerrero">Guerrero</option>
+        <option value="Mago">Mago</option>
+        <option value="Arquero">Arquero</option>
+    </select>
+</div>
+
+<br />
+
+<div>
+    <label>Nombre:</label>
+    <input @bind="nombre" />
+</div>
+
+<br />
+
+<div>
+    <label>Nivel:</label>
+    <input type="number" @bind="nivel" />
+</div>
+
+<br />
+
+<div>
+    <label>Puntos de vida:</label>
+    <input type="number" @bind="puntosVida" />
+</div>
+
+<br />
+
+<div>
+    <label>Experiencia:</label>
+    <input type="number" @bind="experiencia" />
+</div>
+
+<br />
+
+@if (tipoPersonaje == "Guerrero")
+{
+    <h4>Datos de Guerrero</h4>
+
+    <div>
+        <label>Tipo de arma:</label>
+        <select @bind="tipoArma">
+            <option value="">Seleccione arma</option>
+            <option value="Espada">Espada</option>
+            <option value="Hacha">Hacha</option>
+            <option value="Martillo">Martillo</option>
+            <option value="Lanza">Lanza</option>
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Defensa física:</label>
+        <input type="number" @bind="defensaFisica" />
+    </div>
+}
+
+@if (tipoPersonaje == "Mago")
+{
+    <h4>Datos de Mago</h4>
+
+    <div>
+        <label>Escuela de magia:</label>
+        <select @bind="escuelaMagia">
+            <option value="">Seleccione escuela</option>
+            <option value="Fuego">Fuego</option>
+            <option value="Hielo">Hielo</option>
+            <option value="Oscuridad">Oscuridad</option>
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Mana:</label>
+        <input type="number" @bind="mana" />
+    </div>
+}
+
+@if (tipoPersonaje == "Arquero")
+{
+    <h4>Datos de Arquero</h4>
+
+    <div>
+        <label>Tipo de arco:</label>
+        <select @bind="tipoArco">
+            <option value="">Seleccione arco</option>
+            <option value="Compuesto">Compuesto</option>
+            <option value="Largo">Largo</option>
+            <option value="Recurvo">Recurvo</option>
+            <option value="Ballesta">Ballesta</option>
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Precisión:</label>
+        <input type="number" @bind="precision" />
+    </div>
+}
+
+<br />
+
+<button @onclick="GuardarPersonaje">Guardar personaje</button>
+
+<br />
+<br />
+
+@if (mensaje != "")
+{
+    <p>@mensaje</p>
+}
+
+<hr />
+
+<h3>Listado de personajes registrados</h3>
+
+<p>Total de personajes creados: @(listaGuerreros.Count + listaMagos.Count + listaArqueros.Count)</p>
+
+<h4>Guerreros</h4>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Nivel</th>
+            <th>PV</th>
+            <th>XP</th>
+            <th>Arma</th>
+            <th>Defensa física</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Guerrero g in listaGuerreros)
+        {
+            <tr>
+                <td>@g.Nombre</td>
+                <td>@g.Nivel</td>
+                <td>@g.PuntosVida</td>
+                <td>@g.Experiencia</td>
+                <td>@g.TipoArma</td>
+                <td>@g.DefensaFisica</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Magos</h4>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Nivel</th>
+            <th>PV</th>
+            <th>XP</th>
+            <th>Escuela</th>
+            <th>Mana</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Mago m in listaMagos)
+        {
+            <tr>
+                <td>@m.Nombre</td>
+                <td>@m.Nivel</td>
+                <td>@m.PuntosVida</td>
+                <td>@m.Experiencia</td>
+                <td>@m.EscuelaMagia</td>
+                <td>@m.Mana</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Arqueros</h4>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Nivel</th>
+            <th>PV</th>
+            <th>XP</th>
+            <th>Arco</th>
+            <th>Precisión</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Arquero a in listaArqueros)
+        {
+            <tr>
+                <td>@a.Nombre</td>
+                <td>@a.Nivel</td>
+                <td>@a.PuntosVida</td>
+                <td>@a.Experiencia</td>
+                <td>@a.TipoArco</td>
+                <td>@a.Precision%</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    List<Guerrero> listaGuerreros = new List<Guerrero>();
+    List<Mago> listaMagos = new List<Mago>();
+    List<Arquero> listaArqueros = new List<Arquero>();
+
+    string rutaGuerreros = "guerreros.json";
+    string rutaMagos = "magos.json";
+    string rutaArqueros = "arqueros.json";
+
+    string tipoPersonaje = "";
+    string nombre = "";
+    int nivel;
+    int puntosVida;
+    int experiencia;
+
+    string tipoArma = "";
+    int defensaFisica;
+
+    string escuelaMagia = "";
+    int mana;
+
+    string tipoArco = "";
+    int precision;
+
+    string mensaje = "";
+
+    protected override void OnInitialized()
+    {
+        listaGuerreros = jsonService.Leer<Guerrero>(rutaGuerreros);
+        listaMagos = jsonService.Leer<Mago>(rutaMagos);
+        listaArqueros = jsonService.Leer<Arquero>(rutaArqueros);
+    }
+
+    void GuardarPersonaje()
+    {
+        mensaje = "";
+
+        if (tipoPersonaje == "")
+        {
+            mensaje = "Debe seleccionar un tipo de personaje.";
+            return;
+        }
+
+        if (nombre == "")
+        {
+            mensaje = "Debe ingresar el nombre.";
+            return;
+        }
+
+        if (nivel < 1 || nivel > 99)
+        {
+            mensaje = "El nivel debe estar entre 1 y 99.";
+            return;
+        }
+
+        if (puntosVida < 1)
+        {
+            mensaje = "Los puntos de vida deben ser mínimo 1.";
+            return;
+        }
+
+        if (experiencia < 0)
+        {
+            mensaje = "La experiencia debe ser positiva.";
+            return;
+        }
+
+        if (tipoPersonaje == "Guerrero")
+        {
+            if (tipoArma == "")
+            {
+                mensaje = "Debe seleccionar el tipo de arma.";
+                return;
+            }
+
+            if (defensaFisica < 1 || defensaFisica > 100)
+            {
+                mensaje = "La defensa física debe estar entre 1 y 100.";
+                return;
+            }
+
+            Guerrero nuevoGuerrero = new Guerrero
+            {
+                Nombre = nombre,
+                Nivel = nivel,
+                PuntosVida = puntosVida,
+                Experiencia = experiencia,
+                TipoArma = tipoArma,
+                DefensaFisica = defensaFisica
+            };
+
+            listaGuerreros.Add(nuevoGuerrero);
+            jsonService.Guardar(rutaGuerreros, listaGuerreros);
+        }
+
+        if (tipoPersonaje == "Mago")
+        {
+            if (escuelaMagia == "")
+            {
+                mensaje = "Debe seleccionar la escuela de magia.";
+                return;
+            }
+
+            if (mana < 1)
+            {
+                mensaje = "El mana debe ser mínimo 1.";
+                return;
+            }
+
+            Mago nuevoMago = new Mago
+            {
+                Nombre = nombre,
+                Nivel = nivel,
+                PuntosVida = puntosVida,
+                Experiencia = experiencia,
+                EscuelaMagia = escuelaMagia,
+                Mana = mana
+            };
+
+            listaMagos.Add(nuevoMago);
+            jsonService.Guardar(rutaMagos, listaMagos);
+        }
+
+        if (tipoPersonaje == "Arquero")
+        {
+            if (tipoArco == "")
+            {
+                mensaje = "Debe seleccionar el tipo de arco.";
+                return;
+            }
+
+            if (precision < 0 || precision > 100)
+            {
+                mensaje = "La precisión debe estar entre 0 y 100.";
+                return;
+            }
+
+            Arquero nuevoArquero = new Arquero
+            {
+                Nombre = nombre,
+                Nivel = nivel,
+                PuntosVida = puntosVida,
+                Experiencia = experiencia,
+                TipoArco = tipoArco,
+                Precision = precision
+            };
+
+            listaArqueros.Add(nuevoArquero);
+            jsonService.Guardar(rutaArqueros, listaArqueros);
+        }
+
+        LimpiarCampos();
+
+        mensaje = "Personaje guardado correctamente.";
+    }
+
+    void LimpiarCampos()
+    {
+        tipoPersonaje = "";
+        nombre = "";
+        nivel = 0;
+        puntosVida = 0;
+        experiencia = 0;
+
+        tipoArma = "";
+        defensaFisica = 0;
+
+        escuelaMagia = "";
+        mana = 0;
+
+        tipoArco = "";
+        precision = 0;
+    }
+}

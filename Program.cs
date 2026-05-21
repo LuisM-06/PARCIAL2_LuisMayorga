@@ -2,6 +2,8 @@ using PARCIAL2_LuisMayorga.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSingleton<PARCIAL2_LuisMayorga.Services.JsonService>();
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();

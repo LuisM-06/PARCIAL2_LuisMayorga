@@ -1,0 +1,10 @@
+[
+  {
+    "TipoArma": "Espada",
+    "DefensaFisica": 5,
+    "Nombre": "Espadachin",
+    "Nivel": 5,
+    "PuntosVida": 29,
+    "Experiencia": 18
+  }
+]
